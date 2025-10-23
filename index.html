@@ -1,0 +1,400 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>CEREBRO EN CALMA – Calendario Personalizable (Mobile)</title>
+<style>
+  :root{
+    --bg:#0b1220; --ink:#eaf0ff; --muted:#a9b4c8; --line:rgba(220,235,255,.16);
+    --card:#111827; --accent:#5b9bff; --accent2:#4d7dff; --ok:#baffdf;
+    --radius:16px; --pad:18px;
+  }
+  *{box-sizing:border-box}
+  html,body{height:100%}
+  body{margin:0;background:var(--bg);color:var(--ink);
+       font-family:system-ui,-apple-system,Segoe UI,Roboto,Inter,sans-serif;
+       -webkit-font-smoothing:antialiased}
+  .wrap{max-width:1000px;margin:0 auto;padding:28px 18px}
+  .card{background:linear-gradient(180deg,rgba(255,255,255,.04),rgba(255,255,255,.02));
+        border:1px solid var(--line);border-radius:var(--radius);padding:var(--pad)}
+  h1{margin:0 0 6px;font-size:clamp(1.25rem,2.5vw,1.6rem)}
+  h3{margin:16px 0 10px;font-size:clamp(1.05rem,2.2vw,1.2rem)}
+  p, label, summary{font-size:clamp(.95rem,2.2vw,1rem)}
+  p{color:var(--muted);margin:8px 0 14px;line-height:1.55}
+  label{display:block;margin:10px 0 6px;color:var(--ink)}
+  input,select,button{
+    width:100%;padding:14px 14px;border-radius:12px;border:1px solid rgba(220,235,255,.2);
+    background:#111827;color:#eaf0ff;font-size:16px;line-height:1.2;min-height:48px
+  }
+  input[type="checkbox"]{width:auto;min-height:auto}
+  button{cursor:pointer;background:linear-gradient(135deg,var(--accent),var(--accent2));
+         color:#fff;font-weight:800;box-shadow:0 10px 30px rgba(91,155,255,.3);border:1px solid rgba(220,235,255,.18)}
+  button:active{transform:translateY(1px)}
+  .row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+  .inline{display:flex;gap:10px;align-items:center}
+  .muted{color:var(--muted);font-size:.95rem}
+  .ok{color:var(--ok)}
+  hr{border:none;border-top:1px solid var(--line);margin:16px 0}
+  details{border:1px dashed var(--line);border-radius:12px;padding:10px}
+  summary{cursor:pointer;outline:none}
+  /* Tabla avanzada */
+  .table-wrap{width:100%;overflow-x:auto;border:1px solid var(--line);border-radius:12px}
+  table{width:100%;border-collapse:separate;border-spacing:0;min-width:860px;color:#eaf0ff}
+  th,td{border-bottom:1px solid var(--line);padding:10px;text-align:left;vertical-align:middle;background:#101827}
+  thead th{position:sticky;top:0;background:#0e1726;z-index:2}
+  td:first-child, th:first-child{position:sticky;left:0;background:#0e1726;z-index:3}
+  td input[type="time"], td input[type="number"]{width:120px}
+  td .chk{transform:scale(1.2)}
+  /* Mobile stack */
+  @media (max-width: 640px){
+    .wrap{padding:22px 14px}
+    .row, .row3{grid-template-columns:1fr}
+    input,select,button{font-size:16px}
+    .table-wrap{border-radius:10px}
+    td input[type="time"], td input[type="number"]{width:110px}
+  }
+  /* Safe bottom space on mobile */
+  .bottom-space{height:10svh}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div class="card">
+    <h1>🗓️ CEREBRO EN CALMA — Calendario Personalizable</h1>
+    <p>Configura tu ritual con <b>3 meditaciones diarias</b>, acción del método y extras opcionales. Ajusta <b>horarios</b> y <b>número de días</b>, o edita día por día. Totalmente amigable en móvil.</p>
+
+    <!-- Configuración básica -->
+    <div class="row">
+      <div>
+        <label for="start">Fecha de inicio</label>
+        <input id="start" type="date" inputmode="none">
+      </div>
+      <div>
+        <label for="days">Número de días (1–30)</label>
+        <input id="days" type="number" min="1" max="30" value="7" inputmode="numeric">
+      </div>
+    </div>
+
+    <div class="row3" style="margin-top:6px">
+      <div>
+        <label for="rem">Recordatorio (min antes)</label>
+        <input id="rem" type="number" min="0" max="120" value="10" inputmode="numeric">
+      </div>
+      <div>
+        <label for="fname">Nombre del archivo</label>
+        <input id="fname" type="text" value="CEC_Ritual_Personalizado">
+      </div>
+      <div class="inline" style="margin-top:32px">
+        <input id="toggle-adv" type="checkbox" class="chk" aria-label="Editar horarios por día">
+        <label for="toggle-adv" style="margin:0">Editar horarios por día</label>
+      </div>
+    </div>
+
+    <hr>
+
+    <!-- Horarios globales -->
+    <h3>🕒 Horarios globales (se aplican a todos los días)</h3>
+    <div class="row3">
+      <div>
+        <label for="t_morn">Meditación Mañana</label>
+        <input id="t_morn" type="time" value="08:00">
+      </div>
+      <div>
+        <label for="t_main">Acción principal (inicio)</label>
+        <input id="t_main" type="time" value="08:15">
+      </div>
+      <div>
+        <label for="dur_main">Duración acción (min)</label>
+        <input id="dur_main" type="number" min="5" max="180" value="20" inputmode="numeric">
+      </div>
+    </div>
+    <div class="row3" style="margin-top:10px">
+      <div>
+        <label for="t_mid">Meditación Mediodía</label>
+        <input id="t_mid" type="time" value="14:00">
+      </div>
+      <div>
+        <label for="t_night">Meditación Noche</label>
+        <input id="t_night" type="time" value="21:30">
+      </div>
+      <div>
+        <label for="t_diary">Diario de la Calma</label>
+        <input id="t_diary" type="time" value="21:45">
+      </div>
+    </div>
+
+    <details style="margin-top:14px">
+      <summary>Extras opcionales (valores por defecto)</summary>
+      <div class="row3" style="margin-top:10px">
+        <div class="inline">
+          <input id="x_plants" type="checkbox" class="chk" checked>
+          <label for="x_plants" style="margin:0">🌿 Infusión de Plantas (día 3 por defecto)</label>
+        </div>
+        <div>
+          <label for="t_plants">Hora plantas</label>
+          <input id="t_plants" type="time" value="15:00">
+        </div>
+        <div>
+          <label for="dur_plants">Duración (min)</label>
+          <input id="dur_plants" type="number" min="5" max="60" value="10" inputmode="numeric">
+        </div>
+      </div>
+      <div class="row3" style="margin-top:10px">
+        <div class="inline">
+          <input id="x_detox" type="checkbox" class="chk" checked>
+          <label for="x_detox" style="margin:0">📵 Detox digital (día 4 por defecto)</label>
+        </div>
+        <div>
+          <label for="t_detox">Hora detox</label>
+          <input id="t_detox" type="time" value="18:00">
+        </div>
+        <div>
+          <label for="dur_detox">Duración (min)</label>
+          <input id="dur_detox" type="number" min="15" max="180" value="60" inputmode="numeric">
+        </div>
+      </div>
+    </details>
+
+    <!-- Editor avanzado por día -->
+    <div id="adv" class="hidden" style="margin-top:18px">
+      <h3>🗂️ Editor por día (mobile: desliza horizontalmente)</h3>
+      <button id="mkTable" style="margin-bottom:10px">Generar tabla</button>
+      <div class="table-wrap" role="region" aria-label="Editor por día (desliza)">
+        <table id="tbl">
+          <thead>
+            <tr>
+              <th>Día</th>
+              <th>Mañana</th>
+              <th>Acción (inicio)</th>
+              <th>Duración acción (min)</th>
+              <th>Mediodía</th>
+              <th>Noche</th>
+              <th>Diario</th>
+              <th>🌿 Plantas</th>
+              <th>📵 Detox</th>
+            </tr>
+          </thead>
+          <tbody><!-- filas generadas --></tbody>
+        </table>
+      </div>
+    </div>
+
+    <hr>
+
+    <button id="gen">Descargar archivo .ics</button>
+    <p id="hint" class="muted" style="margin-top:10px"></p>
+    <div class="bottom-space" aria-hidden="true"></div>
+  </div>
+</main>
+
+<script>
+(function(){
+  const $ = (id)=>document.getElementById(id);
+  const today = new Date();
+  $("start").value = today.toISOString().slice(0,10);
+
+  $("toggle-adv").addEventListener("change", e=>{
+    $("adv").classList.toggle("hidden", !e.target.checked);
+  });
+
+  const pad = (n)=> String(n).padStart(2,"0");
+  const fmtICS = (dt)=>`${dt.getFullYear()}${pad(dt.getMonth()+1)}${pad(dt.getDate())}T${pad(dt.getHours())}${pad(dt.getMinutes())}00`;
+  const makeDate = (base, h, m)=> new Date(base.getFullYear(), base.getMonth(), base.getDate(), h, m, 0, 0);
+  const parseHM = (str)=>{ const [h,m]=str.split(":").map(Number); return {h: (h||0), m: (m||0)}; };
+
+  function vevent(start, end, summary, desc, remMin){
+    return `BEGIN:VEVENT
+DTSTART:${fmtICS(start)}
+DTEND:${fmtICS(end)}
+SUMMARY:${summary}
+DESCRIPTION:${desc}
+UID:${Math.random().toString(36).slice(2)+Date.now()}@cerebro-en-calma
+BEGIN:VALARM
+TRIGGER:-PT${Math.max(0,remMin)}M
+DESCRIPTION:Recordatorio - ${summary}
+ACTION:DISPLAY
+END:VALARM
+END:VEVENT
+`;
+  }
+
+  $("mkTable").addEventListener("click", ()=>{
+    const startStr = $("start").value;
+    let days = Math.min(Math.max(parseInt($("days").value||"7",10),1),30);
+    if(!startStr){ alert("Elige una fecha de inicio."); return; }
+
+    const base = new Date(startStr+"T00:00:00");
+    base.setHours(0,0,0,0);
+
+    const tbody = $("tbl").querySelector("tbody");
+    tbody.innerHTML = "";
+
+    const g = {
+      morn:$("t_morn").value, main:$("t_main").value, durMain:parseInt($("dur_main").value||"20",10),
+      mid:$("t_mid").value, night:$("t_night").value, diary:$("t_diary").value,
+      plantsOn:$("x_plants").checked, tPlants:$("t_plants").value, durPlants:parseInt($("dur_plants").value||"10",10),
+      detoxOn:$("x_detox").checked, tDetox:$("t_detox").value, durDetox:parseInt($("dur_detox").value||"60",10),
+    };
+
+    for(let i=0;i<days;i++){
+      const d = new Date(base); d.setDate(base.getDate()+i);
+      const ymd = `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+
+      const tr = document.createElement("tr");
+      tr.innerHTML = `
+        <td><b>D${i+1}</b><div class="muted" style="font-size:12px">${ymd}</div></td>
+        <td><input type="time" value="${g.morn}" aria-label="Meditación mañana día ${i+1}"></td>
+        <td><input type="time" value="${g.main}" aria-label="Acción inicio día ${i+1}"></td>
+        <td><input type="number" min="5" max="180" value="${g.durMain}" aria-label="Duración acción día ${i+1}"></td>
+        <td><input type="time" value="${g.mid}" aria-label="Meditación mediodía día ${i+1}"></td>
+        <td><input type="time" value="${g.night}" aria-label="Meditación noche día ${i+1}"></td>
+        <td><input type="time" value="${g.diary}" aria-label="Diario día ${i+1}"></td>
+        <td class="inline">
+          <input type="checkbox" class="chk" ${g.plantsOn && (i+1)>=3 ? "checked": ""} title="activar plantas" aria-label="Activar plantas día ${i+1}">
+          <input type="time" value="${g.tPlants}" aria-label="Hora plantas día ${i+1}">
+          <input type="number" min="5" max="60" value="${g.durPlants}" title="min plantas" aria-label="Minutos plantas día ${i+1}">
+        </td>
+        <td class="inline">
+          <input type="checkbox" class="chk" ${g.detoxOn && (i+1)>=4 ? "checked": ""} title="activar detox" aria-label="Activar detox día ${i+1}">
+          <input type="time" value="${g.tDetox}" aria-label="Hora detox día ${i+1}">
+          <input type="number" min="15" max="180" value="${g.durDetox}" title="min detox" aria-label="Minutos detox día ${i+1}">
+        </td>
+      `;
+      tbody.appendChild(tr);
+    }
+  });
+
+  function dayActionTitle(n){
+    const map = {
+      1:"🌬️ Día 1 – Reconoce el ruido",
+      2:"💡 Día 2 – Decide menos",
+      3:"🧘 Día 3 – Respiración 3-3-6",
+      4:"📵 Día 4 – Plan detox digital",
+      5:"🎯 Día 5 – Enfoque 1C",
+      6:"🌙 Día 6 – Descanso cognitivo",
+      7:"✨ Día 7 – Integra la calma"
+    };
+    return map[n] || `🔁 Día ${n} – Acción del método`;
+  }
+  function dayActionDesc(n){
+    const map = {
+      1:"Observa tus microdecisiones. Haz el test inicial del ebook.",
+      2:"Aplica la Rutina 3R. Elige 1 dirección para hoy.",
+      3:"3 ciclos: inhala 3s, retén 3s, exhala 6s.",
+      4:"Agenda 60 min sin pantallas hoy.",
+      5:"Define 1 tarea importante. Escríbela en la plantilla 3R.",
+      6:"Reduce estímulos por la noche. Toma melisa o lavanda.",
+      7:"Lee tu Diario de la Calma y elige hábitos a mantener."
+    };
+    return map[n] || "Sigue tu plan personal de claridad.";
+  }
+
+  function buildICS(){
+    const startStr = $("start").value || new Date().toISOString().slice(0,10);
+    let days = parseInt($("days").value||"7",10);
+    days = Math.min(Math.max(days,1),30);
+    const remMin = Math.max(0, parseInt($("rem").value||"10",10));
+    const base = new Date(startStr+"T00:00:00"); base.setHours(0,0,0,0);
+
+    const adv = $("toggle-adv").checked;
+    const events = [];
+
+    if(!adv){
+      const g = {
+        morn:$("t_morn").value, main:$("t_main").value, durMain:parseInt($("dur_main").value||"20",10),
+        mid:$("t_mid").value, night:$("t_night").value, diary:$("t_diary").value,
+        plantsOn:$("x_plants").checked, tPlants:$("t_plants").value, durPlants:parseInt($("dur_plants").value||"10",10),
+        detoxOn:$("x_detox").checked, tDetox:$("t_detox").value, durDetox:parseInt($("dur_detox").value||"60",10),
+      };
+      for(let i=0;i<days;i++){
+        const day = new Date(base); day.setDate(base.getDate()+i);
+        const parse = (s)=>{const [h,m]=s.split(":").map(Number);return {h:(h||0),m:(m||0)};};
+
+        const tm=parse(g.morn), tmain=parse(g.main), tmid=parse(g.mid), tn=parse(g.night), td=parse(g.diary);
+        // Meditaciones
+        events.push( vevent(new Date(day.getFullYear(),day.getMonth(),day.getDate(),tm.h,tm.m), new Date(day.getFullYear(),day.getMonth(),day.getDate(),tm.h,tm.m+10), "🧘 Meditación Reset – Mañana", "Respira 3-3-6. Visualiza tu día con claridad. Audio: Reset Mañana (8 min).", remMin) );
+        events.push( vevent(new Date(day.getFullYear(),day.getMonth(),day.getDate(),tmid.h,tmid.m), new Date(day.getFullYear(),day.getMonth(),day.getDate(),tmid.h,tmid.m+10), "🧘 Meditación Reset – Mediodía", "Suelta tensión y recupera foco. Audio: Reset Tarde (8–10 min).", remMin) );
+        events.push( vevent(new Date(day.getFullYear(),day.getMonth(),day.getDate(),tn.h,tn.m), new Date(day.getFullYear(),day.getMonth(),day.getDate(),tn.h,tn.m+10), "🧘 Meditación Reset – Noche", "Apaga el ruido mental y prepara el descanso. Audio: Reset Noche (8–10 min).", remMin) );
+        // Diario
+        events.push( vevent(new Date(day.getFullYear(),day.getMonth(),day.getDate(),td.h,td.m), new Date(day.getFullYear(),day.getMonth(),day.getDate(),td.h,td.m+15), "✍️ Diario de la Calma", "Registra: 1) Cómo me sentí 2) Qué me ayudó 3) Momento de claridad 4) Aprendizaje 5) Nivel de calma (1–5).", remMin) );
+        // Acción principal
+        events.push( vevent(new Date(day.getFullYear(),day.getMonth(),day.getDate(),tmain.h,tmain.m), new Date(day.getFullYear(),day.getMonth(),day.getDate(),tmain.h,tmain.m+g.durMain), dayActionTitle(i+1), dayActionDesc(i+1), remMin) );
+        // Extras
+        if(g.plantsOn && (i+1)>=3){
+          const tp=parse(g.tPlants); events.push( vevent(new Date(day.getFullYear(),day.getMonth(),day.getDate(),tp.h,tp.m), new Date(day.getFullYear(),day.getMonth(),day.getDate(),tp.h,tp.m+g.durPlants), "🌿 Plantas – Infusión", "Romero o ginkgo para claridad suave.", remMin) );
+        }
+        if(g.detoxOn && (i+1)>=4){
+          const tdv=parse(g.tDetox); events.push( vevent(new Date(day.getFullYear(),day.getMonth(),day.getDate(),tdv.h,tdv.m), new Date(day.getFullYear(),day.getMonth(),day.getDate(),tdv.h,tdv.m+g.durDetox), "📵 Detox digital", "Sin pantallas. Observa la mente bajando el ruido externo.", remMin) );
+        }
+      }
+    } else {
+      const rows = Array.from($("tbl").querySelectorAll("tbody tr"));
+      if(!rows.length){ alert("Primero genera la tabla de horarios por día."); return null; }
+      for(let i=0;i<rows.length;i++){
+        const day = new Date(base); day.setDate(base.getDate()+i);
+        const cells = rows[i].querySelectorAll("td");
+        const timeVal = idx => (cells[idx].querySelector('input[type="time"]').value || "08:00");
+        const numVal  = idx => parseInt(cells[idx].querySelector('input[type="number"]').value||"15",10);
+
+        const tMorn=timeVal(1), tMain=timeVal(2), durMain=numVal(3), tMid=timeVal(4), tNight=timeVal(5), tDiary=timeVal(6);
+        const tm=parseHM(tMorn), tmain=parseHM(tMain), tmid=parseHM(tMid), tn=parseHM(tNight), td=parseHM(tDiary);
+
+        // Meditaciones
+        events.push( vevent(new Date(day.getFullYear(),day.getMonth(),day.getDate(),tm.h,tm.m), new Date(day.getFullYear(),day.getMonth(),day.getDate(),tm.h,tm.m+10), "🧘 Meditación Reset – Mañana", "Respira 3-3-6. Visualiza tu día con claridad. Audio: Reset Mañana (8 min).", remMin) );
+        events.push( vevent(new Date(day.getFullYear(),day.getMonth(),day.getDate(),tmid.h,tmid.m), new Date(day.getFullYear(),day.getMonth(),day.getDate(),tmid.h,tmid.m+10), "🧘 Meditación Reset – Mediodía", "Suelta tensión y recupera foco. Audio: Reset Tarde (8–10 min).", remMin) );
+        events.push( vevent(new Date(day.getFullYear(),day.getMonth(),day.getDate(),tn.h,tn.m), new Date(day.getFullYear(),day.getMonth(),day.getDate(),tn.h,tn.m+10), "🧘 Meditación Reset – Noche", "Apaga el ruido mental y prepara el descanso. Audio: Reset Noche (8–10 min).", remMin) );
+        // Diario
+        events.push( vevent(new Date(day.getFullYear(),day.getMonth(),day.getDate(),td.h,td.m), new Date(day.getFullYear(),day.getMonth(),day.getDate(),td.h,td.m+15), "✍️ Diario de la Calma", "Registra: 1) Cómo me sentí 2) Qué me ayudó 3) Momento de claridad 4) Aprendizaje 5) Nivel de calma (1–5).", remMin) );
+        // Acción principal
+        events.push( vevent(new Date(day.getFullYear(),day.getMonth(),day.getDate(),tmain.h,tmain.m), new Date(day.getFullYear(),day.getMonth(),day.getDate(),tmain.h,tmain.m+durMain), dayActionTitle(i+1), dayActionDesc(i+1), remMin) );
+
+        // Extras
+        const plantOn = cells[7].querySelector('input[type="checkbox"]').checked;
+        const tPlants = cells[7].querySelector('input[type="time"]').value || "15:00";
+        const durPlants = parseInt(cells[7].querySelector('input[type="number"]').value||"10",10);
+
+        const detoxOn = cells[8].querySelector('input[type="checkbox"]').checked;
+        const tDetox = cells[8].querySelector('input[type="time"]').value || "18:00";
+        const durDetox = parseInt(cells[8].querySelector('input[type="number"]').value||"60",10);
+
+        if(plantOn){
+          const tp=parseHM(tPlants); events.push( vevent(new Date(day.getFullYear(),day.getMonth(),day.getDate(),tp.h,tp.m), new Date(day.getFullYear(),day.getMonth(),day.getDate(),tp.h,tp.m+durPlants), "🌿 Plantas – Infusión", "Romero o ginkgo para claridad suave.", remMin) );
+        }
+        if(detoxOn){
+          const tdv=parseHM(tDetox); events.push( vevent(new Date(day.getFullYear(),day.getMonth(),day.getDate(),tdv.h,tdv.m), new Date(day.getFullYear(),day.getMonth(),day.getDate(),tdv.h,tdv.m+durDetox), "📵 Detox digital", "Sin pantallas. Observa la mente bajando el ruido externo.", remMin) );
+        }
+      }
+    }
+
+    const ical = `BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Cerebro en Calma//Ritual Personalizado//ES
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+${events.join("")}END:VCALENDAR
+`;
+    return ical;
+  }
+
+  $("gen").addEventListener("click", ()=>{
+    const ical = buildICS();
+    if(!ical) return;
+    const fname = ($("fname").value || "CEC_Ritual_Personalizado").replace(/[^a-z0-9_\-]/gi,"_");
+    const blob = new Blob([ical], {type:"text/calendar;charset=utf-8"});
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a"); a.href = url; a.download = `${fname}.ics`; a.click();
+    URL.revokeObjectURL(url);
+    $("hint").innerHTML = `
+      <span class="ok">✔ Archivo .ics generado.</span><br>
+      <b>Importación rápida:</b><br>
+      • <b>Google Calendar (web):</b> Configuración → <i>Importar y exportar</i> → Importar → elige el .ics.<br>
+      • <b>Apple/iOS/macOS:</b> ábrelo desde Archivos/Correo/WhatsApp y selecciona “Añadir a Calendario”.<br>
+      • <b>Outlook:</b> Archivo → Abrir e importar → Importar archivo .ics.
+    `;
+  });
+})();
+</script>
+</body>
+</html>
